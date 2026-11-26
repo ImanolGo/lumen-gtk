@@ -388,7 +388,7 @@ toolbar.
   exactly one *picture* is opened (not a PDF and not a folder), show it first. Then list its
   folder off the main thread and splice the siblings in around it without changing `index`'s
   file. Preloading starts after the first paint.
-- **Done when:** `lumen-viewer ~/Pictures/a.jpg` shows `a.jpg` with no slower first paint, then → goes
+- **Done when:** `lumen-gtk ~/Pictures/a.jpg` shows `a.jpg` with no slower first paint, then → goes
   to the next file in the folder.
 
 ### - [x] C2 (Alt+Left/Right and a Back toast; mouse buttons 8/9 not wired) 🟢 Back and forward after following a link
@@ -540,7 +540,7 @@ Nothing else. Each new preference needs a reason in the commit message.
 - **PLAN.md:** add "Phase 9 → see IMPROVEMENT_PLAN.md".
 
 ### - [x] E5 (pot check and required control tests; cargo-deny not added) 🟢 CI hardening
-- Check that `po/lumen.pot` is up to date: run `update-pot.sh` in CI and fail on `git diff`.
+- Check that `po/lumen-gtk.pot` is up to date: run `update-pot.sh` in CI and fail on `git diff`.
 - Run `tests/control.rs` in CI explicitly. Install `gtk4-broadway` (in `gtk4` on Arch) and
   `dbus`, and make sure the tests fail rather than skip when Broadway is missing.
 - Add `cargo deny check licenses advisories`. The GPL-3.0 app must not pull in incompatible

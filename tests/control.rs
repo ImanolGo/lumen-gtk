@@ -1,4 +1,4 @@
-//! End-to-end tests through the control interface (`io.github.imanolgo.Lumen.Control1`).
+//! End-to-end tests through the control interface (`io.github.imanolgo.LumenGtk.Control1`).
 //!
 //! Each test starts its own D-Bus session bus and Broadway display, runs the real `lumen`
 //! binary in them with throwaway settings, and drives it only over D-Bus. A test is skipped
@@ -15,9 +15,9 @@ use std::{
 use relm4::gtk::{gio, glib, prelude::*};
 use serde_json::Value;
 
-const NAME: &str = "io.github.imanolgo.Lumen";
-const PATH: &str = "/io/github/imanolgo/Lumen/Control";
-const INTERFACE: &str = "io.github.imanolgo.Lumen.Control1";
+const NAME: &str = "io.github.imanolgo.LumenGtk";
+const PATH: &str = "/io/github/imanolgo/LumenGtk/Control";
+const INTERFACE: &str = "io.github.imanolgo.LumenGtk.Control1";
 
 /// A display number per test, so tests can run in parallel.
 static NEXT_DISPLAY: AtomicU32 = AtomicU32::new(0);
@@ -107,7 +107,7 @@ impl Lumen {
 
         let log = std::fs::File::create(dir.join("lumen.log")).unwrap();
         children.push(
-            Command::new(env!("CARGO_BIN_EXE_lumen"))
+            Command::new(env!("CARGO_BIN_EXE_lumen-gtk"))
                 .args(files)
                 .env("DBUS_SESSION_BUS_ADDRESS", &address)
                 .env("GDK_BACKEND", "broadway")

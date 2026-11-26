@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.imanolgo.Lumen</id>
+  <id>io.github.imanolgo.LumenGtk</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>Lumen</name>
@@ -25,25 +25,25 @@
       <li>Print through the native print dialog, run a slideshow, work in fullscreen.</li>
     </ul>
   </description>
-  <launchable type="desktop-id">io.github.imanolgo.Lumen.desktop</launchable>
-  <url type="homepage">https://github.com/ImanolGo/lumen</url>
-  <url type="bugtracker">https://github.com/ImanolGo/lumen/issues</url>
+  <launchable type="desktop-id">io.github.imanolgo.LumenGtk.desktop</launchable>
+  <url type="homepage">https://github.com/ImanolGo/lumen-gtk</url>
+  <url type="bugtracker">https://github.com/ImanolGo/lumen-gtk/issues</url>
   <screenshots>
     <screenshot type="default">
       <caption>Mark up a picture with shapes, arrows and text</caption>
-      <image type="source">https://raw.githubusercontent.com/ImanolGo/lumen/main/data/screenshots/image-markup.png</image>
+      <image type="source">https://raw.githubusercontent.com/ImanolGo/lumen-gtk/main/data/screenshots/image-markup.png</image>
     </screenshot>
     <screenshot>
       <caption>Fill in and sign a PDF form</caption>
-      <image type="source">https://raw.githubusercontent.com/ImanolGo/lumen/main/data/screenshots/pdf-forms.png</image>
+      <image type="source">https://raw.githubusercontent.com/ImanolGo/lumen-gtk/main/data/screenshots/pdf-forms.png</image>
     </screenshot>
     <screenshot>
       <caption>Annotate a PDF, with page thumbnails alongside</caption>
-      <image type="source">https://raw.githubusercontent.com/ImanolGo/lumen/main/data/screenshots/pdf-annotations.png</image>
+      <image type="source">https://raw.githubusercontent.com/ImanolGo/lumen-gtk/main/data/screenshots/pdf-annotations.png</image>
     </screenshot>
     <screenshot>
       <caption>Crop with draggable handles and aspect ratios</caption>
-      <image type="source">https://raw.githubusercontent.com/ImanolGo/lumen/main/data/screenshots/image-crop.png</image>
+      <image type="source">https://raw.githubusercontent.com/ImanolGo/lumen-gtk/main/data/screenshots/image-crop.png</image>
     </screenshot>
   </screenshots>
   <content_rating type="oars-1.1"/>

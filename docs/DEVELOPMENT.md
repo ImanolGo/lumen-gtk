@@ -41,7 +41,7 @@ cargo fmt && cargo clippy --all-targets && cargo test   # before every commit
 make install PREFIX=$HOME/.local     # binary, desktop file, metainfo, icons, translations
 update-desktop-database ~/.local/share/applications
 # optional: make it the default for PDFs
-xdg-mime default io.github.imanolgo.Lumen.desktop application/pdf
+xdg-mime default io.github.imanolgo.LumenGtk.desktop application/pdf
 ```
 
 ## Icons and stylesheet
@@ -51,8 +51,8 @@ After changing the SVG, regenerate the PNGs:
 
 ```sh
 for s in 16 32 48 64 128 256 512; do
-    rsvg-convert -w $s -h $s data/icons/hicolor/scalable/apps/io.github.imanolgo.Lumen.svg \
-        -o data/icons/hicolor/${s}x${s}/apps/io.github.imanolgo.Lumen.png
+    rsvg-convert -w $s -h $s data/icons/hicolor/scalable/apps/io.github.imanolgo.LumenGtk.svg \
+        -o data/icons/hicolor/${s}x${s}/apps/io.github.imanolgo.LumenGtk.png
 done
 ```
 
@@ -63,17 +63,17 @@ fills only. Add new icons to `data/lumen.gresource.xml`.
 
 ## Scripting and the control interface
 
-A running Lumen offers `io.github.imanolgo.Lumen.Control1` at `/io/github/imanolgo/Lumen/Control`
+A running Lumen offers `io.github.imanolgo.LumenGtk.Control1` at `/io/github/imanolgo/LumenGtk/Control`
 on the session bus (`src/app/control.rs`). Every method returns JSON, most of them the state
 afterwards (file, kind, page, page count, size, zoom, unsaved changes, undo/redo, markup tool).
 Work that finishes later (opening, saving, page changes, form fields, exports, searching) answers
-when it has finished, or with an error such as `io.github.imanolgo.Lumen.Error.Busy`.
+when it has finished, or with an error such as `io.github.imanolgo.LumenGtk.Error.Busy`.
 
 ```sh
 ctl() {   # call a method: ctl Method ARG…
-    gdbus call --session --dest io.github.imanolgo.Lumen \
-        --object-path /io/github/imanolgo/Lumen/Control \
-        --method io.github.imanolgo.Lumen.Control1."$@"
+    gdbus call --session --dest io.github.imanolgo.LumenGtk \
+        --object-path /io/github/imanolgo/LumenGtk/Control \
+        --method io.github.imanolgo.LumenGtk.Control1."$@"
 }
 ctl Open "['/tmp/form.pdf']" "{}"
 ctl ListFields                              # each field's id, kind, value and area
@@ -105,7 +105,7 @@ Nothing destructive happens implicitly, and no method waits on a dialog: replaci
 needs `discard`, writing over any file `overwrite`, and saving a rearranged protected PDF without
 its password `drop-password`. A protected PDF opened without the right `password` is an error.
 Pictures use pixels and PDFs points, both from the top-left of the page. The menu actions are on
-the bus too, as GTK's `org.gtk.Actions` at `/io/github/imanolgo/Lumen/window/1`.
+the bus too, as GTK's `org.gtk.Actions` at `/io/github/imanolgo/LumenGtk/window/1`.
 
 ### End-to-end tests
 
@@ -152,8 +152,8 @@ Every text the user sees goes through `tr()` (or `tr_fmt()` for texts with `{nam
 `n_()` marks texts in compile-time tables). Translations live in `po/`.
 
 ```sh
-./build-aux/update-pot.sh                    # after adding or changing texts: update po/lumen.pot and merge into po/*.po
-msginit -l de -i po/lumen.pot -o po/de.po    # start a new language (then translate the msgstr lines)
+./build-aux/update-pot.sh                    # after adding or changing texts: update po/lumen-gtk.pot and merge into po/*.po
+msginit -l de -i po/lumen-gtk.pot -o po/de.po    # start a new language (then translate the msgstr lines)
 ./build-aux/compile-translations.sh          # compile into target/locale
 LANGUAGE=es LUMEN_LOCALEDIR=$PWD/target/locale cargo run   # try it
 ```

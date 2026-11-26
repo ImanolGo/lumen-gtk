@@ -73,7 +73,7 @@ page (`View`); the canvas owns the zoom and scroll position it is built from.
 - **Pictures are decoded in glycin's sandbox**, for viewing, thumbnails, editing and saving alike (`image::decode`). Only metadata (EXIF, colour profile) is read in-process.
 - **Documents are immutable plus a history.** What you see = original + edit stack + annotation layer. A picture's edits live in `EditStack`. A PDF's page changes and form fills each write a *working copy* of the file (in the cache folder), and the history of (working copy, annotations) states is the undo history; the original is only replaced on save.
 - **Shared state** between the canvas and the markup code (`annotate::Store`) is the one place that uses `Rc<RefCell<…>>`, because the canvas draws it while the window edits it.
-- **Scripts and tests** drive the real app through the `io.github.imanolgo.Lumen.Control1` D-Bus interface (`app/control.rs`, `tests/control.rs`).
+- **Scripts and tests** drive the real app through the `io.github.imanolgo.LumenGtk.Control1` D-Bus interface (`app/control.rs`, `tests/control.rs`).
 
 ## Coordinate spaces
 

@@ -1,6 +1,6 @@
 //! Signatures: drawn once, kept, and stamped onto documents as ink.
 //!
-//! They are stored in `~/.local/share/lumen/signatures.toml` as strokes scaled to a height
+//! They are stored in `~/.local/share/lumen-gtk/signatures.toml` as strokes scaled to a height
 //! of 1, so one can be fitted into any box without distortion.
 
 use std::path::PathBuf;
@@ -88,7 +88,7 @@ impl Signatures {
     pub fn user() -> Self {
         Self::load(
             relm4::gtk::glib::user_data_dir()
-                .join("lumen")
+                .join("lumen-gtk")
                 .join("signatures.toml"),
         )
     }

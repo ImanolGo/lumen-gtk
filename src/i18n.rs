@@ -9,9 +9,9 @@ use std::path::PathBuf;
 use gettextrs::{bind_textdomain_codeset, bindtextdomain, gettext, ngettext, textdomain};
 use relm4::adw::{self, prelude::*};
 
-const DOMAIN: &str = "lumen";
+const DOMAIN: &str = "lumen-gtk";
 
-/// Where the compiled translations (`<lang>/LC_MESSAGES/lumen.mo`) are looked for:
+/// Where the compiled translations (`<lang>/LC_MESSAGES/lumen-gtk.mo`) are looked for:
 /// `$LUMEN_LOCALEDIR`, else `../share/locale` next to the program (an install under
 /// any prefix, including a Flatpak's `/app`), else the system folder.
 fn locale_dir() -> PathBuf {

@@ -1,16 +1,16 @@
 # Flatpak manifest for Lumen.
 #
-#   flatpak-builder --user --install --force-clean build-dir build-aux/flatpak/io.github.imanolgo.Lumen.yaml
-#   flatpak run io.github.imanolgo.Lumen
+#   flatpak-builder --user --install --force-clean build-dir build-aux/flatpak/io.github.imanolgo.LumenGtk.yaml
+#   flatpak run io.github.imanolgo.LumenGtk
 #
 # Rust dependencies come from cargo-sources.json (regenerate with build-aux/update-cargo-sources.sh).
-app-id: io.github.imanolgo.Lumen
+app-id: io.github.imanolgo.LumenGtk
 runtime: org.gnome.Platform
 runtime-version: '50'
 sdk: org.gnome.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
-command: lumen-viewer
+command: lumen-gtk
 
 finish-args:
   - --share=ipc

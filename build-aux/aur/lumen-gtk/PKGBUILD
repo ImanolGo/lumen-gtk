@@ -1,13 +1,13 @@
 # Maintainer: Imanol Gomez <imanol@steinergomez.com>
-# The project is Lumen, but the package is `lumen-viewer`: `lumen` is another program on the
-# AUR, and both would install /usr/bin/lumen. The binary is installed as `lumen-viewer`.
-pkgname=lumen-viewer
+# The project is Lumen, but the package is `lumen-gtk`: `lumen` is another program on the
+# AUR, and both would install /usr/bin/lumen. The binary is installed as `lumen-gtk`.
+pkgname=lumen-gtk
 _pkgname=lumen
 pkgver=0.4.2
 pkgrel=1
 pkgdesc='Fast image and PDF viewer with light editing, markup and page management'
 arch=('x86_64' 'aarch64')
-url='https://github.com/ImanolGo/lumen'
+url='https://github.com/ImanolGo/lumen-gtk'
 license=('GPL-3.0-or-later')
 depends=('gtk4>=4.16' 'libadwaita>=1.8' 'poppler-glib>=25.06' 'glib2' 'cairo' 'glycin' 'libseccomp')
 makedepends=('cargo' 'gettext')
@@ -31,8 +31,8 @@ build() {
 
 check() {
     cd "$_pkgname-$pkgver"
-    desktop-file-validate data/io.github.imanolgo.Lumen.desktop
-    appstreamcli validate --no-net data/io.github.imanolgo.Lumen.metainfo.xml
+    desktop-file-validate data/io.github.imanolgo.LumenGtk.desktop
+    appstreamcli validate --no-net data/io.github.imanolgo.LumenGtk.metainfo.xml
 }
 
 package() {

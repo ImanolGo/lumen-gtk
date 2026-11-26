@@ -201,8 +201,8 @@ pub fn show_about() {
         .comments(tr(
             "A fast image and PDF viewer with light editing and markup.",
         ))
-        .website("https://github.com/ImanolGo/lumen")
-        .issue_url("https://github.com/ImanolGo/lumen/issues")
+        .website("https://github.com/ImanolGo/lumen-gtk")
+        .issue_url("https://github.com/ImanolGo/lumen-gtk/issues")
         .license_type(gtk::License::Gpl30)
         .copyright("© Imanol Gomez")
         .build();

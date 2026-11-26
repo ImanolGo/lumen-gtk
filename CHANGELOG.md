@@ -4,6 +4,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed
+- Renamed to Lumen (GTK), `lumen-gtk`: the repository, the command and packages, the app ID (`io.github.imanolgo.LumenGtk`), the translation domain and the folders it keeps its files in. The name Lumen now belongs to its successor, written in pure Rust.
+
 ## [0.4.2] - 2026-10-20
 
 ### Changed

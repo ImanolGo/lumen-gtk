@@ -12,7 +12,7 @@
 #       "ctl:Annotate|0|'{\"type\": \"arrow\", \"x1\": 10, \"y1\": 10, \"x2\": 90, \"y2\": 60}'" \
 #       -- photo.png
 #
-# Environment: LUMEN_BIN (default target/release/lumen), SCHEME (prefer-light or
+# Environment: LUMEN_BIN (default target/release/lumen-gtk), SCHEME (prefer-light or
 # prefer-dark), WIN_W and WIN_H (window size, at most 1024×768 here).
 # Needs gtk4-broadwayd (part of GTK), chromium, gdbus and dbus-run-session. Run from the
 # repository root. It never touches a Lumen you have open: it runs on a private session bus.
@@ -36,7 +36,7 @@ while [ $# -gt 0 ] && [ "$1" != "--" ]; do
 done
 [ "${1:-}" = "--" ] && shift
 
-bin=${LUMEN_BIN:-target/release/lumen}
+bin=${LUMEN_BIN:-target/release/lumen-gtk}
 work=$(mktemp -d)
 pids=()
 cleanup() {
@@ -50,9 +50,9 @@ cleanup() {
 trap cleanup EXIT
 
 export XDG_CONFIG_HOME=$work/config XDG_DATA_HOME=$work/data XDG_CACHE_HOME=$work/cache
-mkdir -p "$XDG_DATA_HOME/lumen"
+mkdir -p "$XDG_DATA_HOME/lumen-gtk"
 printf 'window_width = %s\nwindow_height = %s\nsidebar_open = true\n' \
-    "${WIN_W:-1000}" "${WIN_H:-720}" > "$XDG_DATA_HOME/lumen/state.toml"
+    "${WIN_W:-1000}" "${WIN_H:-720}" > "$XDG_DATA_HOME/lumen-gtk/state.toml"
 
 display=:${BROADWAY_NUMBER:-7}
 port=$((8080 + ${BROADWAY_NUMBER:-7}))
@@ -64,17 +64,17 @@ sleep 2
 GDK_BACKEND=broadway BROADWAY_DISPLAY=$display ADW_DEBUG_COLOR_SCHEME=${SCHEME:-prefer-light} \
     "$bin" "$@" > "$work/lumen.log" 2>&1 & pids+=($!)
 
-object=/io/github/imanolgo/Lumen/window/1
+object=/io/github/imanolgo/LumenGtk/window/1
 call() {
-    gdbus call --session --dest io.github.imanolgo.Lumen --object-path "$object" \
+    gdbus call --session --dest io.github.imanolgo.LumenGtk --object-path "$object" \
         --method org.gtk.Actions.Activate "$1" "$2" "{}" >/dev/null
 }
 control() {
-    gdbus call --session --dest io.github.imanolgo.Lumen --object-path /io/github/imanolgo/Lumen/Control \
-        --method "io.github.imanolgo.Lumen.Control1.$1" "${@:2}" >/dev/null
+    gdbus call --session --dest io.github.imanolgo.LumenGtk --object-path /io/github/imanolgo/LumenGtk/Control \
+        --method "io.github.imanolgo.LumenGtk.Control1.$1" "${@:2}" >/dev/null
 }
 for _ in $(seq 50); do
-    gdbus introspect --session --dest io.github.imanolgo.Lumen --object-path "$object" \
+    gdbus introspect --session --dest io.github.imanolgo.LumenGtk --object-path "$object" \
         >/dev/null 2>&1 && break
     sleep 0.2
 done

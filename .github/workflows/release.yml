@@ -38,7 +38,7 @@ jobs:
       - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
           bundle: lumen.flatpak
-          manifest-path: build-aux/flatpak/io.github.imanolgo.Lumen.yaml
+          manifest-path: build-aux/flatpak/io.github.imanolgo.LumenGtk.yaml
           cache-key: flatpak-builder-${{ github.sha }}
       - uses: actions/upload-artifact@v4
         with:
@@ -63,12 +63,12 @@ jobs:
         run: build-aux/debian/build-deb.sh
       - name: Check that it installs
         run: |
-          apt-get install -y ./lumen-viewer_*.deb
-          dpkg -L lumen-viewer | grep -q /usr/bin/lumen-viewer
+          apt-get install -y ./lumen-gtk_*.deb
+          dpkg -L lumen-gtk | grep -q /usr/bin/lumen-gtk
       - uses: actions/upload-artifact@v4
         with:
           name: deb
-          path: lumen-viewer_*.deb
+          path: lumen-gtk_*.deb
 
   publish:
     needs: [tarball, flatpak, deb]
@@ -83,5 +83,5 @@ jobs:
           files: |
             lumen-*.tar.gz
             lumen.flatpak
-            lumen-viewer_*.deb
+            lumen-gtk_*.deb
           generate_release_notes: true

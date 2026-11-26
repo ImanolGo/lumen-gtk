@@ -1,5 +1,5 @@
 //! The control interface: Lumen's state and operations on the session bus, for scripts and
-//! tests. `io.github.imanolgo.Lumen.Control1` at `/io/github/imanolgo/Lumen/Control`.
+//! tests. `io.github.imanolgo.LumenGtk.Control1` at `/io/github/imanolgo/LumenGtk/Control`.
 //!
 //! Every method returns JSON (most of them the state afterwards, see `state`). Work that
 //! finishes later (opening, saving, page changes, form fields, exports, searching) answers
@@ -24,11 +24,11 @@ use crate::{
     save::Format,
 };
 
-pub const OBJECT_PATH: &str = "/io/github/imanolgo/Lumen/Control";
-const INTERFACE: &str = "io.github.imanolgo.Lumen.Control1";
+pub const OBJECT_PATH: &str = "/io/github/imanolgo/LumenGtk/Control";
+const INTERFACE: &str = "io.github.imanolgo.LumenGtk.Control1";
 
 const XML: &str = r#"<node>
-  <interface name="io.github.imanolgo.Lumen.Control1">
+  <interface name="io.github.imanolgo.LumenGtk.Control1">
     <method name="GetState"><arg name="state" type="s" direction="out"/></method>
     <method name="Open">
       <arg name="paths" type="as" direction="in"/>
@@ -152,7 +152,7 @@ pub struct ControlState {
     password: Option<String>,
 }
 
-/// A failure to report: a D-Bus error name (after `io.github.imanolgo.Lumen.Error.`) and a message.
+/// A failure to report: a D-Bus error name (after `io.github.imanolgo.LumenGtk.Error.`) and a message.
 struct Failure(&'static str, String);
 
 fn fail(kind: &'static str, message: impl Into<String>) -> Failure {
@@ -166,7 +166,7 @@ fn answer(id: u64, result: Result<Value, Failure>) {
     match result {
         Ok(value) => invocation.return_value(Some(&(value.to_string(),).to_variant())),
         Err(Failure(kind, message)) => invocation
-            .return_dbus_error(&format!("io.github.imanolgo.Lumen.Error.{kind}"), &message),
+            .return_dbus_error(&format!("io.github.imanolgo.LumenGtk.Error.{kind}"), &message),
     }
 }
 

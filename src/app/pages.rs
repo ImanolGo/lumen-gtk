@@ -81,7 +81,7 @@ impl WorkDir {
 
 /// Where working copies go: the cache folder, not `/tmp`, which is often memory.
 fn work_base() -> PathBuf {
-    relm4::gtk::glib::user_cache_dir().join("lumen")
+    relm4::gtk::glib::user_cache_dir().join("lumen-gtk")
 }
 
 /// Work folders of sessions that ended without cleaning up (a crash or a kill), here and

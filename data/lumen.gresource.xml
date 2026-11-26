@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Compiled into the binary by build.rs, so the icons also work when running from the source tree. -->
 <gresources>
-  <gresource prefix="/io/github/imanolgo/Lumen/icons">
-    <file alias="scalable/apps/io.github.imanolgo.Lumen.svg">icons/hicolor/scalable/apps/io.github.imanolgo.Lumen.svg</file>
-    <file alias="symbolic/apps/io.github.imanolgo.Lumen-symbolic.svg">icons/hicolor/symbolic/apps/io.github.imanolgo.Lumen-symbolic.svg</file>
+  <gresource prefix="/io/github/imanolgo/LumenGtk/icons">
+    <file alias="scalable/apps/io.github.imanolgo.LumenGtk.svg">icons/hicolor/scalable/apps/io.github.imanolgo.LumenGtk.svg</file>
+    <file alias="symbolic/apps/io.github.imanolgo.LumenGtk-symbolic.svg">icons/hicolor/symbolic/apps/io.github.imanolgo.LumenGtk-symbolic.svg</file>
     <file alias="scalable/actions/lumen-image-edit-symbolic.svg">icons/actions/lumen-image-edit-symbolic.svg</file>
     <file alias="scalable/actions/lumen-signature-symbolic.svg">icons/actions/lumen-signature-symbolic.svg</file>
     <file alias="scalable/actions/lumen-tool-arrow-symbolic.svg">icons/actions/lumen-tool-arrow-symbolic.svg</file>
@@ -16,7 +16,7 @@
     <file alias="scalable/actions/lumen-tool-text-symbolic.svg">icons/actions/lumen-tool-text-symbolic.svg</file>
   </gresource>
   <!-- GtkApplication adds <base>/icons to the icon theme and libadwaita loads <base>/style.css. -->
-  <gresource prefix="/io/github/imanolgo/Lumen">
+  <gresource prefix="/io/github/imanolgo/LumenGtk">
     <file compressed="true">style.css</file>
   </gresource>
 </gresources>

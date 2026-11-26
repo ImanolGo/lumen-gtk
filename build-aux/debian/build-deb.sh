@@ -5,7 +5,7 @@
 #
 #   sudo apt install build-essential dpkg-dev gettext libgtk-4-dev libadwaita-1-dev \
 #       libpoppler-glib-dev libseccomp-dev   # plus Rust 1.93 or newer, e.g. from rustup
-#   build-aux/debian/build-deb.sh    # writes lumen-viewer_<version>-1_<arch>.deb
+#   build-aux/debian/build-deb.sh    # writes lumen-gtk_<version>-1_<arch>.deb
 #
 # The package's dependencies are worked out by dpkg-shlibdeps from the libraries the
 # binary links against, so they match the release it was built on.
@@ -14,7 +14,7 @@ set -eu
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)
 revision=${DEB_REVISION:-1}
 arch=$(dpkg --print-architecture)
-out=${1:-lumen-viewer_${version}-${revision}_${arch}.deb}
+out=${1:-lumen-gtk_${version}-${revision}_${arch}.deb}
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -22,14 +22,14 @@ stage=$work/stage
 
 make build translations
 make install-files DESTDIR="$stage" PREFIX=/usr
-strip --strip-unneeded "$stage/usr/bin/lumen-viewer"
+strip --strip-unneeded "$stage/usr/bin/lumen-gtk"
 
-docs=$stage/usr/share/doc/lumen-viewer
+docs=$stage/usr/share/doc/lumen-gtk
 install -d "$docs"
 cat > "$docs/copyright" <<EOF
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Lumen
-Source: https://github.com/ImanolGo/lumen
+Source: https://github.com/ImanolGo/lumen-gtk
 
 Files: *
 Copyright: Imanol Gomez
@@ -41,12 +41,12 @@ gzip -9n -c CHANGELOG.md > "$docs/changelog.gz"
 
 # dpkg-shlibdeps wants to run next to a debian/control.
 mkdir -p "$work/src/debian"
-printf 'Source: lumen-viewer\n\nPackage: lumen-viewer\nArchitecture: any\n' > "$work/src/debian/control"
-depends=$(cd "$work/src" && dpkg-shlibdeps -O "$stage/usr/bin/lumen-viewer" | sed -n 's/^shlibs:Depends=//p')
+printf 'Source: lumen-gtk\n\nPackage: lumen-gtk\nArchitecture: any\n' > "$work/src/debian/control"
+depends=$(cd "$work/src" && dpkg-shlibdeps -O "$stage/usr/bin/lumen-gtk" | sed -n 's/^shlibs:Depends=//p')
 
 install -d "$stage/DEBIAN"
 cat > "$stage/DEBIAN/control" <<EOF
-Package: lumen-viewer
+Package: lumen-gtk
 Version: $version-$revision
 Architecture: $arch
 Maintainer: Imanol Gomez <imanol@steinergomez.com>
@@ -55,7 +55,7 @@ Depends: $depends
 Recommends: glycin-loaders
 Section: graphics
 Priority: optional
-Homepage: https://github.com/ImanolGo/lumen
+Homepage: https://github.com/ImanolGo/lumen-gtk
 Description: fast image and PDF viewer with light editing and markup
  Lumen opens pictures and PDF documents in one native GNOME app. It rotates,
  flips, crops, resizes and adjusts the colour of pictures, marks up pictures

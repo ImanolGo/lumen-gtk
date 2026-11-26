@@ -159,10 +159,10 @@ impl Paths {
     pub fn user() -> Self {
         Self {
             settings: relm4::gtk::glib::user_config_dir()
-                .join("lumen")
+                .join("lumen-gtk")
                 .join("settings.toml"),
             state: relm4::gtk::glib::user_data_dir()
-                .join("lumen")
+                .join("lumen-gtk")
                 .join("state.toml"),
         }
     }

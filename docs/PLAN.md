@@ -69,7 +69,7 @@ Goal of the phase: Lumen replaces your current image viewer for everyday use.
 - Tasks
   - Switch to `gio::ApplicationFlags::HANDLES_OPEN` and handle `connect_open` (remove the manual `args_os` parsing in `main.rs`).
   - Drag-and-drop a file onto the window (`gtk::DropTarget` for `gdk::FileList`).
-  - Install `data/io.github.imanolgo.Lumen.desktop` locally (see DEVELOPMENT.md) with `MimeType=` so "Open With → Lumen" works.
+  - Install `data/io.github.imanolgo.LumenGtk.desktop` locally (see DEVELOPMENT.md) with `MimeType=` so "Open With → Lumen" works.
   - A recent-files menu (`gtk::RecentManager`).
 - **Done when:** double-clicking a PNG in Nautilus or Dolphin (with Lumen chosen) opens it; dropping a file works.
 
@@ -245,14 +245,14 @@ This is the heart of "Preview-like". **Design the model first, UI second.**
 
 ## Phase 7 — Polish and distribution
 
-- [x] **7.1 Preferences** — `adw::PreferencesDialog`: default zoom, background (system, dark, light, checkerboard), smooth zoom, slideshow time, remembering. Stored as TOML in `~/.config/lumen/settings.toml` rather than GSettings, so it works from `cargo run`, in tests and in a Flatpak without installing a schema.
-- [x] **7.2 Remember state** — window size and maximised state, sidebar visibility, last page per PDF (in `~/.local/share/lumen/state.toml`).
+- [x] **7.1 Preferences** — `adw::PreferencesDialog`: default zoom, background (system, dark, light, checkerboard), smooth zoom, slideshow time, remembering. Stored as TOML in `~/.config/lumen-gtk/settings.toml` rather than GSettings, so it works from `cargo run`, in tests and in a Flatpak without installing a schema.
+- [x] **7.2 Remember state** — window size and maximised state, sidebar visibility, last page per PDF (in `~/.local/share/lumen-gtk/state.toml`).
 - [x] **7.3 Fullscreen and slideshow** — `F11`, auto-advance timer, hide the cursor.
 - [x] **7.4 Accessibility and keyboard** — `adw::ShortcutsDialog` (`Ctrl+?`, searchable), accessible names for icon-only buttons and entries (taken from their tooltips), the main menu opens with `F10`, and every menu action has a shortcut or a menu entry.
 - [x] **7.5 i18n** — `gettext-rs`, `po/` directory with a template and a complete Spanish translation; scripts in `build-aux/` extract and compile it (see `docs/DEVELOPMENT.md`).
 - [x] **7.6 Icon and metainfo** — app icon (SVG and PNG at 16 to 512 px, rendered with `rsvg-convert`) and symbolic icon (SVG), `metainfo.xml` (validated with `appstreamcli`), three screenshots in `data/screenshots/`, desktop file with the icon, and a `Makefile` whose `install` target puts everything in place (`DESTDIR`/`PREFIX` aware).
 - [x] **7.7 Flatpak** (built with `flatpak-builder` against GNOME 50 on 2026-10-19; the binary runs in the runtime) — manifest in `build-aux/`, `flatpak-cargo-generator` for offline builds, test via GNOME Builder. This is also the place for the optional step 1.8 (glycin sandboxed decoding), which was skipped earlier.
-- [x] **7.8 Packaging** — Arch/AUR `PKGBUILD` in `build-aux/arch/` (now `build-aux/aur/lumen-viewer/`, next to `lumen-viewer-git`) (built and checked here with `makepkg` from a `git archive` of the repository), GitHub Actions for CI (`fmt`, `clippy -D warnings`, tests, desktop and metainfo validation) and for tagged releases (tarball and Flatpak bundle). To release: tag `vX.Y.Z` and push the tag; then run `updpkgsums` in `build-aux/aur/lumen-viewer/` and publish the PKGBUILD to the AUR (see `docs/RELEASING.md`).
+- [x] **7.8 Packaging** — Arch/AUR `PKGBUILD` in `build-aux/arch/` (now `build-aux/aur/lumen-gtk/`, next to `lumen-gtk-git`) (built and checked here with `makepkg` from a `git archive` of the repository), GitHub Actions for CI (`fmt`, `clippy -D warnings`, tests, desktop and metainfo validation) and for tagged releases (tarball and Flatpak bundle). To release: tag `vX.Y.Z` and push the tag; then run `updpkgsums` in `build-aux/aur/lumen-gtk/` and publish the PKGBUILD to the AUR (see `docs/RELEASING.md`).
 - [x] **7.9 Performance pass** — timings are logged at `info` level (`window built`, `open requested`, `first view on screen`, `opened load_ms`). Measured on the dev laptop with release builds: window built in ~95 ms (target < 150 ms met); first picture on screen ~265 ms from launch; a 50 MP JPEG (8000x6250) decodes in ~180 ms and is on screen at ~540 ms, 290 MB RSS; a 500-page PDF opens in ~50 ms (first page at ~310 ms, 340 MB RSS); a folder of 1000 pictures takes ~24 ms to list (was 81 ms) and 147 MB RSS (was 206 MB). The file sidebar is now a virtualised `ListView` that only builds and thumbnails the rows on screen, so folder size no longer matters. No flamegraph was needed: nothing stood out.
 - [x] **7.10 Review and polish** — a pass over the whole app. Fixed: plain-key shortcuts stealing keys from text entries, dialogs and menus (they now go through a capture-phase controller that steps aside while typing), the missing `edit-symbolic` icon, the hidden sidebar button for single PDFs, file-sidebar thumbnails that stopped loading (rows are tracked by `ListItem`, not position), wrong minimum versions in the docs. Added: floating zoom and page controls, PDF properties, PDF thumbnails in the file sidebar, bundled symbolic icons and stylesheet (GResource built by `build.rs`), a refreshed app icon, `win.screenshot-to` and `build-aux/screenshot.sh` for headless screenshots. `adw::OverlaySplitView` was tried for the sidebars but logged negative-size allocations while animating, so they are `gtk::Revealer`s styled as sidebar panes.
 - [x] **7.11 Opening and dropping** — opening one file no longer lists and preloads its whole folder: Lumen shows exactly the files picked (a folder, from the command line or a drop, expands to its pictures and PDFs). Files and folders dropped onto an open window are added to the ones being browsed, from any folder, skipping duplicates and other file types (`folder::expand`, off the main thread). `win.add-files` does the same for scripts.
@@ -265,7 +265,7 @@ Lumen exports a typed D-Bus interface for scripts and end-to-end tests. Driving 
 wanted, and then as a separate package, so the viewer stays a viewer. None of this is part of the
 pitch in the README.
 
-- [x] **8.1 Control interface** — `io.github.imanolgo.Lumen.Control1` (`src/app/control.rs`, documented in docs/DEVELOPMENT.md): state, open, pages, form fields, annotations, picture edits, page changes, undo/redo, save, export, search, markup settings and screenshots, returning JSON. Work that finishes later answers when it has, or with an error. It replaced the ad-hoc `win.*` test actions.
+- [x] **8.1 Control interface** — `io.github.imanolgo.LumenGtk.Control1` (`src/app/control.rs`, documented in docs/DEVELOPMENT.md): state, open, pages, form fields, annotations, picture edits, page changes, undo/redo, save, export, search, markup settings and screenshots, returning JSON. Work that finishes later answers when it has, or with an error. It replaced the ad-hoc `win.*` test actions.
 - [x] **8.2 Safety** — session bus only; replacing unsaved edits needs `discard`, writing over a file `overwrite`, saving a rearranged protected PDF without its password `drop-password`; passwords are options, so no call ever waits on a dialog.
 - [ ] **8.3 MCP server** (optional) — a separate `lumen-mcp` binary (stdio, `rmcp`) exposing the control interface as tools, plus `Screenshot` so the agent can see the result. Only if wanted; ship it as its own package.
 - [x] **8.4 Tests** — `tests/control.rs` runs the real binary on a private bus and Broadway display and checks seven end-to-end flows. Writing them found a bug: after saving a PDF, reopening it asked about unsaved changes.
@@ -274,7 +274,7 @@ pitch in the README.
 
 ## Stretch goals
 
-- [x] Signatures (draw once, store, stamp onto PDFs) — `src/signatures.rs` keeps them, normalised, in `~/.local/share/lumen/signatures.toml`; `src/app/signature.rs` has the pad and the menu. A signature is a `Shape::Ink`, written to PDFs as one Ink annotation with all its strokes, so other readers show it. Clicking a form's signature field signs into it. Not a cryptographic (certificate) signature.
+- [x] Signatures (draw once, store, stamp onto PDFs) — `src/signatures.rs` keeps them, normalised, in `~/.local/share/lumen-gtk/signatures.toml`; `src/app/signature.rs` has the pad and the menu. A signature is a `Shape::Ink`, written to PDFs as one Ink annotation with all its strokes, so other readers show it. Clicking a form's signature field signs into it. Not a cryptographic (certificate) signature.
 - [x] PDF form filling (`poppler::FormField`) — `src/pdf/forms.rs` reads the fields with the document and writes a working copy per change (one undo step each, the view stays put); `src/app/forms.rs` turns clicks into values: toggles, a text box or a list in a popover.
 - OCR with Tesseract to make scanned PDFs searchable.
 - Copy text from images (OCR).

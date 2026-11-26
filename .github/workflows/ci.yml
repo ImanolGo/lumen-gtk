@@ -46,7 +46,7 @@ jobs:
           [ "$failed" -eq 0 ]
       - name: Desktop file and metadata
         run: |
-          desktop-file-validate data/io.github.imanolgo.Lumen.desktop
-          appstreamcli validate --no-net data/io.github.imanolgo.Lumen.metainfo.xml
+          desktop-file-validate data/io.github.imanolgo.LumenGtk.desktop
+          appstreamcli validate --no-net data/io.github.imanolgo.LumenGtk.metainfo.xml
       - name: Translations compile
         run: ./build-aux/compile-translations.sh target/locale

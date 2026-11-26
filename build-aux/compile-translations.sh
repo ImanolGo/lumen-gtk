@@ -1,5 +1,5 @@
 #!/bin/sh
-# Compile po/*.po into <target>/<lang>/LC_MESSAGES/lumen.mo.
+# Compile po/*.po into <target>/<lang>/LC_MESSAGES/lumen-gtk.mo.
 # Usage: build-aux/compile-translations.sh [target-dir]   (default: target/locale)
 # Then try one with:  LANGUAGE=es LUMEN_LOCALEDIR=target/locale cargo run
 set -e
@@ -8,5 +8,5 @@ for po in po/*.po; do
     [ -e "$po" ] || continue
     lang="$(basename "$po" .po)"
     mkdir -p "$target/$lang/LC_MESSAGES"
-    msgfmt --check --output-file="$target/$lang/LC_MESSAGES/lumen.mo" "$po"
+    msgfmt --check --output-file="$target/$lang/LC_MESSAGES/lumen-gtk.mo" "$po"
 done

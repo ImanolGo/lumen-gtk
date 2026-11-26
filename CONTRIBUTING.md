@@ -4,7 +4,7 @@ Thanks for helping. Bug reports, translations and pull requests are all welcome.
 
 ## Reporting bugs
 
-Open an [issue](https://github.com/ImanolGo/lumen/issues) with your distro, Lumen version, how you installed it (Flatpak, package or source) and what you did. If you can, run `RUST_LOG=lumen=debug lumen-viewer` and attach the log. For a file-specific problem, say what kind of file it is and attach it if it is not private.
+Open an [issue](https://github.com/ImanolGo/lumen-gtk/issues) with your distro, Lumen version, how you installed it (Flatpak, package or source) and what you did. If you can, run `RUST_LOG=lumen=debug lumen-gtk` and attach the log. For a file-specific problem, say what kind of file it is and attach it if it is not private.
 
 ## Setting up
 
@@ -35,7 +35,7 @@ Guidelines:
 ## Translations
 
 ```sh
-msginit -l de -i po/lumen.pot -o po/de.po   # start a new language
+msginit -l de -i po/lumen-gtk.pot -o po/de.po   # start a new language
 ```
 
 Translate the `msgstr` lines and open a pull request. `po/es.po` is a complete example.

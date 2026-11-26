@@ -1,8 +1,8 @@
-pkgbase = lumen-viewer-git
+pkgbase = lumen-gtk-git
 	pkgdesc = Fast image and PDF viewer with light editing, markup and page management (development version)
 	pkgver = 0.1.0.r37.gefa2a87
 	pkgrel = 1
-	url = https://github.com/ImanolGo/lumen
+	url = https://github.com/ImanolGo/lumen-gtk
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
@@ -18,9 +18,9 @@ pkgbase = lumen-viewer-git
 	depends = cairo
 	depends = glycin
 	depends = libseccomp
-	provides = lumen-viewer
-	conflicts = lumen-viewer
-	source = lumen::git+https://github.com/ImanolGo/lumen.git
+	provides = lumen-gtk
+	conflicts = lumen-gtk
+	source = lumen::git+https://github.com/ImanolGo/lumen-gtk.git
 	sha256sums = SKIP
 
-pkgname = lumen-viewer-git
+pkgname = lumen-gtk-git
